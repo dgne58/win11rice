@@ -1,0 +1,9 @@
+{
+  "theme": "LiquidGlass2",
+  "styleConstants[0]": "",
+  "controlStyles[0].target": "",
+  "controlStyles[0].styles[0]": "",
+  "themeResourceVariables[0]": "",
+  "clickThroughTaskbar": 0,
+  "xamlDiagnosticsHandling": "alert"
+}
