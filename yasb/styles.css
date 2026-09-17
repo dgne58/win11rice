@@ -101,6 +101,23 @@
     font-size: var(--text-normal);
 }
 
+/* Wallpaper gallery */
+.wallpapers-gallery-window {
+    background-color: var(--bg-primary);
+    margin: 16px;
+    border: 1px solid var(--separator-color);
+    border-radius: 0;
+}
+
+.wallpapers-gallery-image {
+    border: 2px solid var(--separator-color);
+    border-radius: 0;
+}
+
+.wallpapers-gallery-image:hover {
+    border-color: var(--accent-color);
+}
+
 /* Unifying all popup menus */
 .media-menu,
 .traffic-menu,

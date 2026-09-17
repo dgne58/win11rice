@@ -25,7 +25,7 @@ bars:
     widgets:
       left: ["windows_workspaces", "pomodoro"]
       center: ["media"]
-      right: ["traffic", "system_monitor", "open_meteo", "notifications", "clock"]
+      right: ["traffic", "system_monitor", "open_meteo", "wallpapers", "notifications", "clock"]
 widgets:
   home:
     type: "yasb.home.HomeWidget"
@@ -167,6 +167,37 @@ widgets:
         current_line_color: "#e81123"
         current_line_width: 1
         current_line_style: "dot"
+  wallpapers:
+    type: "yasb.wallpapers.WallpapersWidget"
+    options:
+      label: "<span>\udb83\ude09</span>"
+      tooltip: false
+      image_path: "C:\\Users\\admin\\Documents\\dev\\2026\\win11rice\\wallpaper"
+      change_automatically: false
+      update_interval: 60
+      engine:
+        enabled: true
+        animation: "diamond"
+      gallery:
+        enabled: true
+        blur: false
+        image_width: 350
+        image_per_page: 6
+        gallery_columns: 0
+        horizontal_position: "center"
+        vertical_position: "center"
+        position_offset: 0
+        respect_work_area: true
+        show_buttons: false
+        orientation: "landscape"
+        image_spacing: 8
+        lazy_load: true
+        lazy_load_fadein: 400
+        image_corner_radius: 0
+      callbacks:
+        on_left: "toggle_gallery"
+        on_middle: "do_nothing"
+        on_right: "change_wallpaper"
   volume:
     type: "yasb.volume.VolumeWidget"
     options:
