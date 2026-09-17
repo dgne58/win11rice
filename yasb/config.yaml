@@ -25,7 +25,7 @@ bars:
     widgets:
       left: ["windows_workspaces", "pomodoro"]
       center: ["media"]
-      right: ["traffic", "system_monitor", "open_meteo", "wallpapers", "notifications", "clock"]
+      right: ["traffic", "system_monitor", "open_meteo", "wallpaper_launcher", "wallpapers", "notifications", "clock"]
 widgets:
   home:
     type: "yasb.home.HomeWidget"
@@ -170,34 +170,49 @@ widgets:
   wallpapers:
     type: "yasb.wallpapers.WallpapersWidget"
     options:
-      label: "<span>\udb83\ude09</span>"
+      # The controller stays loaded for its gallery and F24 binding. Its bar
+      # label is hidden; wallpaper_launcher below supplies the desktop-only icon.
+      label: ""
       tooltip: false
       image_path: "C:\\Users\\admin\\Documents\\dev\\2026\\win11rice\\wallpaper"
       change_automatically: false
       update_interval: 60
+      keybindings:
+        - keys: "f24"
+          action: "toggle_gallery"
+          screen: "cursor"
       engine:
         enabled: true
         animation: "diamond"
+      run_after:
+        - 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Users\admin\.config\yasb\scripts\sync_wallpaper_desktops.ps1" -ImagePath {image}'
       gallery:
-        enabled: true
-        blur: false
-        image_width: 350
-        image_per_page: 6
-        gallery_columns: 0
-        horizontal_position: "center"
-        vertical_position: "center"
-        position_offset: 0
-        respect_work_area: true
-        show_buttons: false
-        orientation: "landscape"
-        image_spacing: 8
-        lazy_load: true
-        lazy_load_fadein: 400
+        type: "slide"
+        image_width: 220
+        orientation: "portrait"
         image_corner_radius: 0
+        accent_color: "auto"
       callbacks:
         on_left: "toggle_gallery"
         on_middle: "do_nothing"
         on_right: "change_wallpaper"
+  wallpaper_launcher:
+    type: "yasb.custom.CustomWidget"
+    options:
+      label: "{data}"
+      label_placeholder: ""
+      class_name: "desktop-wallpaper-widget"
+      tooltip: false
+      exec_options:
+        run_cmd: "C:\\Users\\admin\\AppData\\Local\\Programs\\AutoHotkey\\v2\\AutoHotkey64.exe C:\\Users\\admin\\.config\\yasb\\scripts\\wallpaper-widget.ahk"
+        run_interval: 300
+        return_format: "string"
+        hide_empty: true
+        use_shell: false
+      callbacks:
+        on_left: "exec C:\\Users\\admin\\AppData\\Local\\Programs\\AutoHotkey\\v2\\AutoHotkey64.exe C:\\Users\\admin\\.config\\yasb\\scripts\\wallpaper-widget.ahk toggle"
+        on_middle: "do_nothing"
+        on_right: "do_nothing"
   volume:
     type: "yasb.volume.VolumeWidget"
     options:

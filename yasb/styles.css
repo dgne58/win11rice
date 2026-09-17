@@ -90,6 +90,20 @@
     background-color: transparent;
 }
 
+/* Keep the wallpaper controller alive for its gallery hotkey without giving
+   it bar space. The desktop-aware custom launcher is the visible control. */
+.wallpapers-widget {
+    min-width: 0;
+    max-width: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+}
+
+.desktop-wallpaper-widget {
+    padding: 0 10px;
+}
+
 .widget .label {
     padding: 0;
     font-family: var(--font-name-primary);
@@ -99,23 +113,6 @@
     color: var(--accent-color);
     margin-right: 4px;
     font-size: var(--text-normal);
-}
-
-/* Wallpaper gallery */
-.wallpapers-gallery-window {
-    background-color: var(--bg-primary);
-    margin: 16px;
-    border: 1px solid var(--separator-color);
-    border-radius: 0;
-}
-
-.wallpapers-gallery-image {
-    border: 2px solid var(--separator-color);
-    border-radius: 0;
-}
-
-.wallpapers-gallery-image:hover {
-    border-color: var(--accent-color);
 }
 
 /* Unifying all popup menus */
