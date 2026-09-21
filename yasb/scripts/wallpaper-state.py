@@ -15,9 +15,12 @@ from pathlib import Path
 import time
 import winreg
 
+from gallery_limit import GalleryLimit
+
 CONFIG_DIR = Path(__file__).resolve().parent.parent
 STATE_PATH = CONFIG_DIR / "wallpaper-state.css"
 DEFAULT_ACCENT = "#b5bdad"
+GALLERY_LIMIT = GalleryLimit(CONFIG_DIR)
 
 user32 = ctypes.WinDLL("user32", use_last_error=True)
 kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
@@ -38,18 +41,22 @@ kernel32.CreateMutexW.restype = wintypes.HANDLE
 def desktop_or_gallery_active():
     hwnd = user32.GetForegroundWindow()
     if not hwnd:
+        GALLERY_LIMIT.reset()
         return False
     window_class = ctypes.create_unicode_buffer(256)
     user32.GetClassNameW(hwnd, window_class, len(window_class))
     if window_class.value in {"Progman", "WorkerW"}:
+        GALLERY_LIMIT.reset()
         return True
     # Only Qt windows can be the YASB gallery. Avoid opening a process handle
     # on every poll while ordinary applications have focus.
     if not window_class.value.startswith("Qt"):
+        GALLERY_LIMIT.reset()
         return False
     title = ctypes.create_unicode_buffer(512)
     user32.GetWindowTextW(hwnd, title, len(title))
     if title.value == "YasbBar":
+        GALLERY_LIMIT.reset()
         return False
     process_id = wintypes.DWORD()
     user32.GetWindowThreadProcessId(hwnd, ctypes.byref(process_id))
@@ -59,10 +66,15 @@ def desktop_or_gallery_active():
     try:
         executable = ctypes.create_unicode_buffer(32768)
         length = wintypes.DWORD(len(executable))
-        return bool(
+        is_yasb = bool(
             kernel32.QueryFullProcessImageNameW(process, 0, executable, ctypes.byref(length))
             and Path(executable.value).name.lower() == "yasb.exe"
         )
+        if is_yasb and title.value.lower() == "yasb":
+            GALLERY_LIMIT.apply(hwnd)
+        else:
+            GALLERY_LIMIT.reset()
+        return is_yasb
     finally:
         kernel32.CloseHandle(process)
 
