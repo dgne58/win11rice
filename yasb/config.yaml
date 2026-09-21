@@ -25,7 +25,7 @@ bars:
     widgets:
       left: ["windows_workspaces", "pomodoro"]
       center: ["media"]
-      right: ["traffic", "system_monitor", "open_meteo", "wallpaper_launcher", "notifications", "clock"]
+      right: ["traffic", "system_monitor", "open_meteo", "wallpaper_launcher", "wallpapers", "notifications", "clock"]
 widgets:
   home:
     type: "yasb.home.HomeWidget"
@@ -170,8 +170,8 @@ widgets:
   wallpapers:
     type: "yasb.wallpapers.WallpapersWidget"
     options:
-      # The resident carousel reads image_path from this definition. The native
-      # gallery remains configured here as a fallback but is not loaded in the bar.
+      # Keep the native gallery and F24 hotkey loaded. Its label stays hidden;
+      # wallpaper_launcher supplies the desktop-only button.
       label: ""
       tooltip: false
       image_path: "C:\\Users\\admin\\Documents\\dev\\2026\\win11rice\\wallpaper"

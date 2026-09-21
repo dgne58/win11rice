@@ -61,10 +61,7 @@ def desktop_or_gallery_active():
         length = wintypes.DWORD(len(executable))
         return bool(
             kernel32.QueryFullProcessImageNameW(process, 0, executable, ctypes.byref(length))
-            and (
-                Path(executable.value).name.lower() == "yasb.exe"
-                or (Path(executable.value).name.lower() == "pythonw.exe" and title.value == "Win11Rice Wallpaper Gallery")
-            )
+            and Path(executable.value).name.lower() == "yasb.exe"
         )
     finally:
         kernel32.CloseHandle(process)
@@ -207,8 +204,8 @@ def watch():
                 last_error = str(error)
 
     try:
-        from wallpaper_gallery import run_service
-        run_service(update_state, current_wallpaper)
+        from desktop_service import run_service
+        run_service(update_state)
     finally:
         kernel32.CloseHandle(mutex)
 

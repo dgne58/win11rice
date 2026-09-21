@@ -12,8 +12,6 @@ IsDesktopActive() {
 }
 
 IsWallpaperGalleryActive() {
-    if WinActive("Win11Rice Wallpaper Gallery ahk_exe pythonw.exe")
-        return true
     hwnd := WinActive("ahk_exe yasb.exe")
     return hwnd && WinGetTitle("ahk_id " hwnd) != "YasbBar"
 }
