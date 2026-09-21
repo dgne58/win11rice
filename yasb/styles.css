@@ -1,3 +1,5 @@
+@import "wallpaper-state.css";
+
 :root {
     --font-name-primary: "JetBrainsMono NFP", monospace;
     --font-name-secondary: "JetBrainsMono NFP", monospace;
@@ -149,7 +151,7 @@
     min-width: 18px;
 }
 .windows-desktops .ws-btn.active {
-    color: var(--accent-color);
+    color: var(--wallpaper-accent);
     font-weight: var(--font-bold);
 }
 
@@ -729,7 +731,7 @@
 
 .pomodoro-widget .label.work,
 .pomodoro-widget .icon.work {
-    color: var(--accent-color);
+    color: var(--wallpaper-accent);
 }
 
 .pomodoro-widget .label.break,

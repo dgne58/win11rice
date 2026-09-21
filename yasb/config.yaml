@@ -25,7 +25,7 @@ bars:
     widgets:
       left: ["windows_workspaces", "pomodoro"]
       center: ["media"]
-      right: ["traffic", "system_monitor", "open_meteo", "wallpaper_launcher", "wallpapers", "notifications", "clock"]
+      right: ["traffic", "system_monitor", "open_meteo", "wallpaper_launcher", "notifications", "clock"]
 widgets:
   home:
     type: "yasb.home.HomeWidget"
@@ -170,8 +170,8 @@ widgets:
   wallpapers:
     type: "yasb.wallpapers.WallpapersWidget"
     options:
-      # The controller stays loaded for its gallery and F24 binding. Its bar
-      # label is hidden; wallpaper_launcher below supplies the desktop-only icon.
+      # The resident carousel reads image_path from this definition. The native
+      # gallery remains configured here as a fallback but is not loaded in the bar.
       label: ""
       tooltip: false
       image_path: "C:\\Users\\admin\\Documents\\dev\\2026\\win11rice\\wallpaper"
@@ -199,15 +199,14 @@ widgets:
   wallpaper_launcher:
     type: "yasb.custom.CustomWidget"
     options:
-      label: "{data}"
+      # Visibility comes from wallpaper-state.css, maintained by the resident
+      # helper. Do not launch a GUI process on a repeating widget timer.
+      label: "\uf03e"
       label_placeholder: ""
       class_name: "desktop-wallpaper-widget"
       tooltip: false
       exec_options:
-        run_cmd: "C:\\Users\\admin\\AppData\\Local\\Programs\\AutoHotkey\\v2\\AutoHotkey64.exe C:\\Users\\admin\\.config\\yasb\\scripts\\wallpaper-widget.ahk"
-        run_interval: 300
-        return_format: "string"
-        hide_empty: true
+        run_once: true
         use_shell: false
       callbacks:
         on_left: "exec C:\\Users\\admin\\AppData\\Local\\Programs\\AutoHotkey\\v2\\AutoHotkey64.exe C:\\Users\\admin\\.config\\yasb\\scripts\\wallpaper-widget.ahk toggle"

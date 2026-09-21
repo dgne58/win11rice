@@ -1,11 +1,19 @@
 #Requires AutoHotkey v2.0
 #SingleInstance Force
+#Include %A_ScriptDir%\wallpaper-toggle.ahk
+
+; One resident, windowless helper handles the wallpaper accent and desktop-only
+; button. Its named mutex prevents duplicates when this hotkey script reloads.
+pythonw := EnvGet("LOCALAPPDATA") "\Programs\Python\Python314\pythonw.exe"
+Run '"' pythonw '" "' A_ScriptDir '\wallpaper-state.py"', A_ScriptDir, "Hide"
 
 IsDesktopActive() {
     return WinActive("ahk_class Progman") || WinActive("ahk_class WorkerW")
 }
 
 IsWallpaperGalleryActive() {
+    if WinActive("Win11Rice Wallpaper Gallery ahk_exe pythonw.exe")
+        return true
     hwnd := WinActive("ahk_exe yasb.exe")
     return hwnd && WinGetTitle("ahk_id " hwnd) != "YasbBar"
 }
@@ -42,7 +50,7 @@ CanToggleWallpaperGallery() {
 
 ; Open only from the desktop, but allow the same shortcut to close the gallery.
 #HotIf CanToggleWallpaperGallery()
-#w::Send "{F24}"
+#w::ToggleWallpaperGallery()
 
 ; Add one-dimensional WASD navigation to the gallery's native arrow controls.
 ; Horizontal mouse-wheel events also cover two-finger horizontal touchpad swipes

@@ -1,1 +1,4 @@
 pull-configs.ps1
+yasb/local-context.json
+yasb/wallpaper-state.log
+yasb/scripts/__pycache__/
