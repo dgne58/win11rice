@@ -1,4 +1,4 @@
-"""Refresh approximate location/timezone at startup and after Windows resume."""
+"""Refresh the weather location at startup and after Windows resume."""
 
 from datetime import datetime, timezone
 import json
@@ -12,6 +12,7 @@ import threading
 import time
 import urllib.parse
 import urllib.request
+import winreg
 
 from PyQt6.QtCore import QObject, QTimer, pyqtSignal
 import yaml
@@ -126,6 +127,25 @@ def write_atomic(path, text):
     os.utime(path, None)
 
 
+def clock_settings():
+    # Read Windows directly. A running Python process can cache its old UTC offset.
+    path = r"SYSTEM\CurrentControlSet\Control\TimeZoneInformation"
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, path) as key:
+            return (winreg.QueryValueEx(key, "TimeZoneKeyName")[0],
+                    winreg.QueryValueEx(key, "ActiveTimeBias")[0])
+    except OSError:
+        logging.exception("Cannot read Windows time zone settings")
+        return None
+
+
+def reload_yasb():
+    subprocess.run(
+        [str(Path(os.environ["ProgramFiles"]) / "YASB" / "yasbc.exe"), "reload"],
+        capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW, timeout=15, check=True,
+    )
+
+
 def update_context(config_dir):
     config_path = config_dir / "config.yaml"
     config_text = config_path.read_text(encoding="utf-8")
@@ -145,25 +165,8 @@ def update_context(config_dir):
     }
     write_atomic(weather_path, json.dumps(weather, indent=2, ensure_ascii=False))
 
-    # Only change the clock's timezone field, keeping the user's YAML formatting.
-    # Re-read after the network calls so unrelated edits are preserved.
-    config_text = config_path.read_text(encoding="utf-8")
-    config = yaml.safe_load(config_text)
-    desired = [location["timezone"]]
-    timezone_changed = config["widgets"]["clock"]["options"].get("timezones", []) != desired
-    if timezone_changed:
-        updated, replacements = re.subn(
-            r"(?ms)(^  clock:\n.*?^      timezones:)[^\n]*",
-            lambda match: match[1] + " " + json.dumps(desired), config_text, count=1,
-        )
-        if replacements != 1:
-            raise ValueError("Could not find the clock timezone setting")
-        write_atomic(config_path, updated)  # YASB's watcher performs one reload.
-    else:
-        subprocess.run(
-            [str(Path(os.environ["ProgramFiles"]) / "YASB" / "yasbc.exe"), "reload"],
-            capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW, timeout=15, check=True,
-        )
+    # The forecast's time zone belongs to the weather cache. Windows drives the clock.
+    reload_yasb()
     # Private runtime cache stays in the live config, not in the dotfiles repo.
     write_atomic(context_path, json.dumps({
         **location,
@@ -185,8 +188,26 @@ class LocalContext(QObject):
         self.resume_timer.setSingleShot(True)
         self.resume_timer.timeout.connect(self.refresh)
         self.finished.connect(self._finished)
+        self.clock = clock_settings()
+        self.clock_timer = QTimer(self)
+        self.clock_timer.setSingleShot(True)
+        self.clock_timer.timeout.connect(self.check_clock)
+
+    def on_time_change(self):
+        # Debounce Windows broadcasts and allow the time zone update to finish.
+        self.clock_timer.start(1500)
+
+    def check_clock(self):
+        try:
+            current = clock_settings()
+            if current is not None and current != self.clock:
+                reload_yasb()
+                self.clock = current
+        except (OSError, subprocess.SubprocessError):
+            logging.exception("Could not refresh YASB after a Windows time zone change")
 
     def on_resume(self):
+        self.on_time_change()
         # Windows can send both automatic-resume and user-resume notifications.
         # Coalesce them and allow the network adapter time to reconnect.
         if not self.resume_timer.isActive() and time.monotonic() - self.last_started >= 60:

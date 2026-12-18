@@ -32,7 +32,7 @@ widgets:
     options:
       label: "<span>\ue70f</span>"
       keybindings:
-        - keys: "alt+h"
+        - keys: "ctrl+alt+shift+f13"  # alt+h via yasb-shortcuts.ahk outside fullscreen
           action: "toggle_menu"
           screen: active
       menu_labels:
@@ -116,7 +116,7 @@ widgets:
       label: "{%a %b %d  %I:%M %p}"
       label_alt: "{%A, %B %d, %Y  %I:%M:%S %p}"
       locale: ""
-      timezones: []
+      timezones: []  # Follow Windows time zone and daylight saving changes.
       callbacks:
         on_left: "toggle_calendar"
         on_middle: "toggle_label"
@@ -135,10 +135,6 @@ widgets:
   open_meteo:
     type: "yasb.open_meteo.OpenMeteoWidget"
     options:
-      keybindings:
-        - keys: "alt+w"
-          action: "toggle_card"
-          screen: active
       label: "<span>{icon}</span> {temp}"
       label_alt: "{location}: {temp}, feels like {feelslike}, wind {wind}"
       tooltip: true
@@ -178,7 +174,7 @@ widgets:
       change_automatically: false
       update_interval: 60
       keybindings:
-        - keys: "f24"
+        - keys: "ctrl+alt+shift+f18"  # f24 via yasb-shortcuts.ahk outside fullscreen
           action: "toggle_gallery"
           screen: "cursor"
       engine:
@@ -356,7 +352,7 @@ widgets:
     type: "yasb.traffic.TrafficWidget"
     options:
       keybindings:
-        - keys: "alt+t"
+        - keys: "ctrl+alt+shift+f14"  # alt+t via yasb-shortcuts.ahk outside fullscreen
           action: "toggle_menu"
           screen: active
       label: "<span>\U000F0002</span>"
@@ -397,7 +393,7 @@ widgets:
     type: "yasb.recycle_bin.RecycleBinWidget"
     options:
       keybindings:
-        - keys: "alt+b"
+        - keys: "ctrl+alt+shift+f15"  # alt+b via yasb-shortcuts.ahk outside fullscreen
           action: "open_bin"
           screen: active
       label: "<span>{icon}</span> Bin"
@@ -446,7 +442,7 @@ widgets:
     type: "yasb.media.MediaWidget"
     options:
       keybindings:
-        - keys: "alt+m"
+        - keys: "ctrl+alt+shift+f16"  # alt+m via yasb-shortcuts.ahk outside fullscreen
           action: "toggle_play_pause"
           screen: active
       label: "{title}"
@@ -530,7 +526,7 @@ widgets:
     type: "yasb.language.LanguageWidget"
     options:
       keybindings:
-        - keys: "alt+k"
+        - keys: "ctrl+alt+shift+f17"  # alt+k via yasb-shortcuts.ahk outside fullscreen
           action: "toggle_menu"
           screen: active
       label: "{lang[language_code]}-{lang[country_code]}"

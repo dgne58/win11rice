@@ -48,7 +48,13 @@ CanToggleWallpaperGallery() {
 
 ; Open only from the desktop, but allow the same shortcut to close the gallery.
 #HotIf CanToggleWallpaperGallery()
-#w::ToggleWallpaperGallery()
+#w::{
+    KeyWait "w", "L"
+    KeyWait "LWin", "L"
+    KeyWait "RWin", "L"
+    if CanToggleWallpaperGallery()
+        ToggleWallpaperGallery()
+}
 
 ; Add one-dimensional WASD navigation to the gallery's native arrow controls.
 ; Horizontal mouse-wheel events also cover two-finger horizontal touchpad swipes

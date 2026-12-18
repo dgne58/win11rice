@@ -21,6 +21,7 @@ CONFIG_DIR = Path(__file__).resolve().parent.parent
 
 class ResumeWindow(QWidget):
     resumed = pyqtSignal()
+    time_changed = pyqtSignal()
 
     def __init__(self):
         super().__init__()
@@ -32,6 +33,8 @@ class ResumeWindow(QWidget):
         msg = wintypes.MSG.from_address(int(message))
         if msg.message == 0x0218 and msg.wParam in (7, 18):
             self.resumed.emit()
+        elif msg.message in (0x001E, 0x001A):  # WM_TIMECHANGE, WM_SETTINGCHANGE
+            self.time_changed.emit()
         return False, 0
 
 
@@ -46,5 +49,6 @@ def run_service(update_state):
     from local_context import LocalContext
     context = LocalContext(CONFIG_DIR, window)
     window.resumed.connect(context.on_resume)
+    window.time_changed.connect(context.on_time_change)
     QTimer.singleShot(5000, context.refresh)
     app.exec()

@@ -244,31 +244,32 @@
 .open-meteo-widget .icon.clearNight {
     font-size: var(--text-xl);
 }
-.weather-card-today .label {
+.open-meteo-card-today .label {
     font-size: var(--text-normal);
 }
-.weather-card-today .label.location {
+.open-meteo-card-today .label.location {
     font-size: 20px;
     font-weight: var(--font-bold);
 }
-.weather-card-today .label.alert {
+.open-meteo-card-today .label.alert {
     font-weight: var(--font-bold);
     border: 1px solid var(--color-warn);
     color: var(--color-warn);
     padding: 5px 0;
 }
-.weather-card-day.active {
+.open-meteo-card-day.active {
     background-color: var(--bg-hover);
     border: 1px solid var(--separator-color);
 }
-.weather-card-day:hover {
+.open-meteo-card-day:hover {
     background-color: var(--bg-hover);
 }
-.weather-card .hourly-container {
+.open-meteo-card .hourly-container {
     min-height: 150px;
     background-color: transparent;
 }
-.weather-card .hourly-data {
+.open-meteo-card .hourly-data {
+    font-size: 11px;
     background-color: var(--accent-color);
     font-weight: var(--font-bold);
 }
